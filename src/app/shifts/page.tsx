@@ -329,6 +329,17 @@ export default async function ShiftsPage({
     );
   }
 
+  // PC版マトリクス表のカラム幅。画面幅に対する割合を基本としつつ、minWidthで下限を設けて
+  // スタッフ数や絞り込み条件が変わっても大きく崩れないよう半固定化する。
+  const DATE_COL_PCT = 8;
+  const EVENT_COL_PCT = 13;
+  const HOURS_COL_PCT = 10;
+  const PAY_COL_PCT = 10;
+  const PREF_COL_PCT = 8;
+  const reservedPct =
+    DATE_COL_PCT + EVENT_COL_PCT + (staffId ? HOURS_COL_PCT : 0) + (staffId && isAdmin ? PAY_COL_PCT : 0) + (staffId ? PREF_COL_PCT : 0);
+  const staffColPct = columnStaff.length > 0 ? (100 - reservedPct) / columnStaff.length : 100 - reservedPct;
+
   return (
     <>
       <Nav userEmail={session?.user?.email} viewMode={viewMode} title="シフト" isAdmin={isAdmin} />
@@ -376,7 +387,7 @@ export default async function ShiftsPage({
         </div>
 
         <div style={{ overflowX: "auto", marginTop: "1rem" }}>
-          <table style={{ borderCollapse: "collapse", width: "100%" }}>
+          <table style={{ borderCollapse: "collapse", width: "100%", tableLayout: "fixed" }}>
             <thead>
               <tr>
                 <th
@@ -387,6 +398,7 @@ export default async function ShiftsPage({
                     textAlign: "left",
                     padding: "0.35rem 0.5rem",
                     border: "1px solid #ccc",
+                    width: `${DATE_COL_PCT}%`,
                     minWidth: 80,
                   }}
                 >
@@ -398,6 +410,7 @@ export default async function ShiftsPage({
                     padding: "0.35rem 0.5rem",
                     border: "1px solid #ccc",
                     background: "#f5f5f5",
+                    width: `${EVENT_COL_PCT}%`,
                     minWidth: 130,
                     fontWeight: "normal",
                     fontSize: "0.8rem",
@@ -416,6 +429,7 @@ export default async function ShiftsPage({
                         padding: "0.35rem 0.5rem",
                         border: "1px solid #ccc",
                         background: "#f5f5f5",
+                        width: `${staffColPct}%`,
                         minWidth: 110,
                         fontWeight: "normal",
                         fontSize: "0.8rem",
@@ -433,6 +447,7 @@ export default async function ShiftsPage({
                       padding: "0.35rem 0.5rem",
                       border: "1px solid #ccc",
                       background: "#f5f5f5",
+                      width: `${HOURS_COL_PCT}%`,
                       minWidth: 90,
                       fontWeight: "normal",
                       fontSize: "0.8rem",
@@ -448,6 +463,7 @@ export default async function ShiftsPage({
                       padding: "0.35rem 0.5rem",
                       border: "1px solid #ccc",
                       background: "#f5f5f5",
+                      width: `${PAY_COL_PCT}%`,
                       minWidth: 90,
                       fontWeight: "normal",
                       fontSize: "0.8rem",
@@ -463,6 +479,7 @@ export default async function ShiftsPage({
                       padding: "0.35rem 0.5rem",
                       border: "1px solid #ccc",
                       background: "#f5f5f5",
+                      width: `${PREF_COL_PCT}%`,
                       minWidth: 70,
                       fontWeight: "normal",
                       fontSize: "0.8rem",
