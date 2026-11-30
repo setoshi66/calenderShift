@@ -267,7 +267,7 @@ export default async function DashboardPage({
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(7, 1fr)",
+            gridTemplateColumns: "repeat(7, minmax(0, 1fr))",
             marginTop: "1rem",
             border: "1px solid #ccc",
           }}
