@@ -403,7 +403,8 @@ export default async function SalesPage({
                 <thead>
                   <tr>
                     <th style={thStyle}>日付</th>
-                    <th style={thStyle}>イベント</th>
+                    <th style={thStyle}>曜日</th>
+                    <th style={{ ...thStyle, maxWidth: 220 }}>イベント</th>
                     <th style={thStyle}>シフト</th>
                     <th style={{ ...thStyle, textAlign: "right" }}>現金売上</th>
                     <th style={{ ...thStyle, textAlign: "right" }}>CL売上</th>
@@ -422,6 +423,7 @@ export default async function SalesPage({
                 <tbody>
                   <tr style={{ background: "#f9f9f9", fontStyle: "italic" }}>
                     <td style={{ ...tdStyle, whiteSpace: "nowrap" }}>前月繰越</td>
+                    <td style={tdStyle} />
                     <td style={tdStyle} />
                     <td style={tdStyle} />
                     <td style={tdStyle} />
@@ -453,19 +455,20 @@ export default async function SalesPage({
                     const discrepancy = cashDiscrepancyByDate.get(key) ?? null;
                     const dayEvents = eventsByDate.get(key) ?? [];
                     const dayShifts = shiftsByDate.get(key) ?? [];
+                    const weekday = day.getUTCDay();
+                    const weekdayColor = weekday === 6 ? "#1a5fd6" : weekday === 0 ? "#d61a1a" : undefined;
                     return (
                       <tr key={key}>
-                        <td style={{ ...tdStyle, whiteSpace: "nowrap" }}>
-                          {day.getUTCDate()}（{WEEKDAY_LABEL_JA[day.getUTCDay()]}）
-                        </td>
-                        <td style={{ ...tdStyle, minWidth: 140 }}>
+                        <td style={{ ...tdStyle, whiteSpace: "nowrap" }}>{day.getUTCDate()}</td>
+                        <td style={{ ...tdStyle, whiteSpace: "nowrap", color: weekdayColor }}>{WEEKDAY_LABEL_JA[weekday]}</td>
+                        <td style={{ ...tdStyle, minWidth: 140, maxWidth: 220 }}>
                           {dayEvents.length === 0 ? (
                             <span style={{ color: "#bbb" }}>-</span>
                           ) : (
                             dayEvents.map((event) => (
                               <div
                                 key={event.id}
-                                style={{ fontSize: "0.85rem", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}
+                                style={{ fontSize: "0.85rem", whiteSpace: "normal", overflowWrap: "break-word" }}
                                 title={event.name}
                               >
                                 📅 {event.name}
@@ -581,6 +584,7 @@ export default async function SalesPage({
                 <tfoot>
                   <tr>
                     <td style={{ ...tdStyle, fontWeight: "bold" }}>合計</td>
+                    <td style={tdStyle} />
                     <td style={tdStyle} />
                     <td style={tdStyle} />
                     <td style={{ ...tdStyle, textAlign: "right", fontWeight: "bold" }}>{yen(totals.cash)}</td>
